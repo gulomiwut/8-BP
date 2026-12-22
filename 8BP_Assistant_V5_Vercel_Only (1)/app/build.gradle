@@ -1,0 +1,47 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    namespace 'com.eightbp.assistant'
+    compileSdk 35
+
+    buildFeatures { buildConfig true }
+    defaultConfig {
+        applicationId 'com.eightbp.assistant'
+        minSdk 26
+        targetSdk 35
+        def rawUrl = (project.findProperty('assistantBaseUrl') ?: '').toString().trim().replaceAll('/+$','')
+        if (rawUrl && !(rawUrl ==~ /https:\/\/[A-Za-z0-9.-]+/)) {
+            throw new GradleException('assistantBaseUrl harus berupa origin HTTPS tanpa path.')
+        }
+        buildConfigField 'String', 'ASSISTANT_BASE_URL', '"' + rawUrl + '"'
+        versionCode 7
+        versionName '5.0.0'
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+        debug {
+            applicationIdSuffix '.debug'
+            versionNameSuffix '-debug'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+}
+
+dependencies {
+    implementation 'androidx.activity:activity-ktx:1.10.1'
+    implementation 'androidx.webkit:webkit:1.12.1'
+}

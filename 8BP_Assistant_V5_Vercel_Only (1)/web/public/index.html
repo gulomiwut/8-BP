@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Masuk · 8BP Assistant</title><link rel="stylesheet" href="/auth.css"></head>
+<body class="auth-body"><main class="auth-shell">
+  <div class="auth-brand"><div class="auth-brand-logo">8</div><div><b>8BP ASSISTANT</b><small>Live Aim &amp; Floating Guide · V5.0</small></div></div>
+  <section class="auth-card">
+    <h1>Masuk ke akun</h1><p>Gunakan username dan password yang diberikan oleh administrator.</p>
+    <form id="loginForm" class="auth-form">
+      <div><label for="username">Username</label><input name="username" id="username" autocomplete="username" autocapitalize="none" maxlength="32" required placeholder="Masukkan username"></div>
+      <div><label for="password">Password</label><div class="password-wrap"><input name="password" id="password" type="password" autocomplete="current-password" required placeholder="Masukkan password"><button type="button" class="auth-button secondary" data-toggle="password">Lihat</button></div></div>
+      <button class="auth-button" id="loginBtn" type="submit">Masuk</button>
+    </form>
+    <p id="feedback" class="auth-feedback" role="status"></p>
+  </section>
+  <p class="auth-note">Belum memiliki akun atau lupa password? Hubungi administrator. Hak akses ditentukan oleh server, bukan pilihan pada formulir.</p>
+</main><script src="/auth-client.js"></script><script src="/login.js"></script></body></html>

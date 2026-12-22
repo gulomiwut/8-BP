@@ -1,0 +1,14 @@
+const assert=require('node:assert/strict');
+const E=require('../web/public/aim-engine.js');
+const b=E.initial(), p=E.pockets[2];
+const g=E.solve(b[0],b[1],p,0);
+assert.ok(g);
+assert.ok(Math.abs(E.dist(g.ghost,b[1])-2*E.R)<1e-8);
+const a=E.solve(b[0],b[1],p,g.ideal);
+assert.ok(a.aligned&&a.contact);
+assert.ok(!E.solve(b[0],b[1],p,g.ideal+.3).aligned);
+assert.ok(E.fire(b,g.ideal,g.power));
+for(let i=0;i<240*30&&E.moving(b);i++)E.step(b,1/240);
+assert.ok(b[1].potted,'aligned sample shot should pot the target');
+assert.equal(E.solve({x:500,y:200},{x:500,y:200},p,0),null);
+console.log('Physics checks passed');
